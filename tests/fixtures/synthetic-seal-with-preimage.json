@@ -1,0 +1,41 @@
+{
+ "calendars": [
+  "a.pool.opentimestamps.org",
+  "b.pool.opentimestamps.org"
+ ],
+ "criteria": null,
+ "hash": "sha256:4d9bbdb9f959eb4867c207a5c2604fee438b863f74e310d933ea22040ec64582",
+ "hit": true,
+ "id": "seal_4d9bbdb9f959",
+ "label": "FOMC October 2026: does the FOMC change the federal funds target range at its Oct 27-28 meeting?",
+ "models": {
+  "dialog": null,
+  "planning": null,
+  "simulation": "anthropic/claude-sonnet-4.5",
+  "synthesis": null
+ },
+ "models_source": "step_events",
+ "outcome": "No: the FOMC held the federal funds target range at 3-3/4 to 4 percent (Federal Reserve statement, Oct 28, 2026).",
+ "preimage": "{\"forecast\":\"Yes: Does the FOMC change the federal funds target range at its Oct 27-28 meeting?\",\"label\":\"FOMC October 2026: does the FOMC change the federal funds target range at its Oct 27-28 meeting?\",\"probability\":0.25,\"visibility\":\"public\",\"window_end\":\"2026-10-28\"}",
+ "probability": 0.25,
+ "proof_status": "confirmed",
+ "proof_urls": [
+  "/public/v1/seals/seal_4d9bbdb9f959/proof/a.ots",
+  "/public/v1/seals/seal_4d9bbdb9f959/proof/b.ots"
+ ],
+ "resolution": "no",
+ "resolved_at": "2026-10-28T00:00:00Z",
+ "resolves_by": "2026-10-28",
+ "sealed_at": "2026-10-19T19:37:43Z",
+ "settled": "2026-10-28",
+ "settled_via": "person",
+ "settlement_sources": [
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+ ],
+ "settlement_status": "settled",
+ "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+ "status": "settled",
+ "url": "https://timepointai.com/seal/seal_4d9bbdb9f959",
+ "visibility": "public",
+ "window_end": "2026-10-28"
+}

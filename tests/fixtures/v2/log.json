@@ -1,0 +1,284 @@
+{
+ "about": "One public log in order: the genesis of genesis.json, a chain of three seals, a re-seal that replaces the first, an automatic settlement, a dispute of it, the corrected settlement, the dispute upheld, and a void. Every subject is fictional. Each record's hash is the SHA-256 of `canonical` as UTF-8.",
+ "baseline_prompt": {
+  "id": "baseline-test-1",
+  "template": "Today is {{today}}. Answer from what you already know; do not search.\nQuestion: {{question}}\nReply with one number from 0 to 1: the probability that the answer is yes.",
+  "sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873"
+ },
+ "records": [
+  {
+   "name": "genesis",
+   "object": {
+    "v": 2,
+    "kind": "genesis",
+    "prev": null,
+    "as_of": "2026-12-04T14:29:19Z",
+    "v1_count": 42,
+    "v1_root": "0e7d43bfae35c31205b55ffdc38bb6c32196654c9139dfb6cc717de2826dc99e",
+    "withdrawn": [
+     {
+      "hash": "4234a3b94635799f9180e8bcb34b23c3954c3dbdb730bddda8e3c7b5f195e69d",
+      "replaced_by": "5248385cf67413936527c815172c7381fb12a3420d02b1719b84d3c88a68be4b"
+     },
+     {
+      "hash": "4cc517ea1e3add4df300b4583d5dacba866d0e574193b4cbe7a97c9ec9e37842",
+      "replaced_by": "c2c52990b7addf9c67fbab41d9808d27f3fb0ab624973bc847679c06e0bce46d"
+     }
+    ]
+   },
+   "canonical": "{\"as_of\":\"2026-12-04T14:29:19Z\",\"kind\":\"genesis\",\"prev\":null,\"v\":2,\"v1_count\":42,\"v1_root\":\"0e7d43bfae35c31205b55ffdc38bb6c32196654c9139dfb6cc717de2826dc99e\",\"withdrawn\":[{\"hash\":\"4234a3b94635799f9180e8bcb34b23c3954c3dbdb730bddda8e3c7b5f195e69d\",\"replaced_by\":\"5248385cf67413936527c815172c7381fb12a3420d02b1719b84d3c88a68be4b\"},{\"hash\":\"4cc517ea1e3add4df300b4583d5dacba866d0e574193b4cbe7a97c9ec9e37842\",\"replaced_by\":\"c2c52990b7addf9c67fbab41d9808d27f3fb0ab624973bc847679c06e0bce46d\"}]}",
+   "sha256": "16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a"
+  },
+  {
+   "name": "seal-1",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional launch: does the Example Agency launch its sample probe on or before 2027-03-01, as recorded by the Example Agency?",
+    "forecast": "Yes: Does the Example Agency launch its sample probe on or before 2027-03-01, as recorded by the Example Agency?",
+    "probability": 0.35,
+    "window_end": "2027-03-01",
+    "prev": "16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a",
+    "criteria": {
+     "text": "Resolves yes if the Example Agency records that it happened on or before 2027-03-01; no otherwise.",
+     "source": "the Example Agency",
+     "source_url": "https://agency.example.invalid/launches"
+    },
+    "void_rule": "Void if the Example Agency stops publishing the record, or the event is cancelled, before 2027-03-01.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "probability": 0.5
+     },
+     "model_absent": null,
+     "market": {
+      "value": 0.415,
+      "source": "https://markets.example.invalid/sample-probe",
+      "as_of": "2026-12-05T09:00:00Z"
+     }
+    },
+    "supersedes": null
+   },
+   "canonical": "{\"baseline\":{\"market\":{\"as_of\":\"2026-12-05T09:00:00Z\",\"source\":\"https://markets.example.invalid/sample-probe\",\"value\":0.415},\"model\":{\"id\":\"example/cold-model-1\",\"probability\":0.5,\"prompt_id\":\"baseline-test-1\",\"prompt_sha256\":\"76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873\"},\"model_absent\":null},\"criteria\":{\"source\":\"the Example Agency\",\"source_url\":\"https://agency.example.invalid/launches\",\"text\":\"Resolves yes if the Example Agency records that it happened on or before 2027-03-01; no otherwise.\"},\"forecast\":\"Yes: Does the Example Agency launch its sample probe on or before 2027-03-01, as recorded by the Example Agency?\",\"kind\":\"seal\",\"label\":\"TEST: fictional launch: does the Example Agency launch its sample probe on or before 2027-03-01, as recorded by the Example Agency?\",\"prev\":\"16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a\",\"probability\":0.35,\"supersedes\":null,\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Agency stops publishing the record, or the event is cancelled, before 2027-03-01.\",\"window_end\":\"2027-03-01\"}",
+   "sha256": "d4e7bf6a8a0613287c42eb9877041c8b9dc717f0e4d4bee4fe9d4ac7df173c2b"
+  },
+  {
+   "name": "seal-2",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability": 0.2,
+    "window_end": "2026-12-20",
+    "prev": "d4e7bf6a8a0613287c42eb9877041c8b9dc717f0e4d4bee4fe9d4ac7df173c2b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "probability": 0.3
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "canonical": "{\"baseline\":{\"market\":null,\"model\":{\"id\":\"example/cold-model-1\",\"probability\":0.3,\"prompt_id\":\"baseline-test-1\",\"prompt_sha256\":\"76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873\"},\"model_absent\":null},\"criteria\":{\"source\":\"the Example Bank\",\"source_url\":\"https://bank.example.invalid/decisions\",\"text\":\"Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.\"},\"forecast\":\"Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?\",\"kind\":\"seal\",\"label\":\"TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?\",\"prev\":\"d4e7bf6a8a0613287c42eb9877041c8b9dc717f0e4d4bee4fe9d4ac7df173c2b\",\"probability\":0.2,\"supersedes\":null,\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.\",\"window_end\":\"2026-12-20\"}",
+   "sha256": "ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b"
+  },
+  {
+   "name": "seal-3",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional café opening: does the Example Café open its second shop on or before 2027-06-30, as announced by the Example Café?",
+    "forecast": "Yes: Does the Example Café open its second shop on or before 2027-06-30, as announced by the Example Café?",
+    "probability": 0.6,
+    "window_end": "2027-06-30",
+    "prev": "ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b",
+    "criteria": {
+     "text": "Resolves yes if the Example Café records that it happened on or before 2027-06-30; no otherwise.",
+     "source": "the Example Café",
+     "source_url": null
+    },
+    "void_rule": "Void if the Example Café stops publishing the record, or the event is cancelled, before 2027-06-30.",
+    "baseline": {
+     "model": null,
+     "model_absent": "The baseline model was unavailable when this was sealed.",
+     "market": null
+    },
+    "supersedes": null
+   },
+   "canonical": "{\"baseline\":{\"market\":null,\"model\":null,\"model_absent\":\"The baseline model was unavailable when this was sealed.\"},\"criteria\":{\"source\":\"the Example Café\",\"source_url\":null,\"text\":\"Resolves yes if the Example Café records that it happened on or before 2027-06-30; no otherwise.\"},\"forecast\":\"Yes: Does the Example Café open its second shop on or before 2027-06-30, as announced by the Example Café?\",\"kind\":\"seal\",\"label\":\"TEST: fictional café opening: does the Example Café open its second shop on or before 2027-06-30, as announced by the Example Café?\",\"prev\":\"ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b\",\"probability\":0.6,\"supersedes\":null,\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Café stops publishing the record, or the event is cancelled, before 2027-06-30.\",\"window_end\":\"2027-06-30\"}",
+   "sha256": "97e3f9fb46024dc3082d32a585462e547f13255d8379e389ba49eb093d6fdf68"
+  },
+  {
+   "name": "re-seal",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional launch: does the Example Agency launch its sample probe to orbit, not a suborbital test, on or before 2027-03-01, as recorded by the Example Agency?",
+    "forecast": "Yes: Does the Example Agency launch its sample probe to orbit, not a suborbital test, on or before 2027-03-01, as recorded by the Example Agency?",
+    "probability": 0.35,
+    "window_end": "2027-03-01",
+    "prev": "97e3f9fb46024dc3082d32a585462e547f13255d8379e389ba49eb093d6fdf68",
+    "criteria": {
+     "text": "Resolves yes if the Example Agency records that it happened on or before 2027-03-01; no otherwise.",
+     "source": "the Example Agency",
+     "source_url": "https://agency.example.invalid/launches"
+    },
+    "void_rule": "Void if the Example Agency stops publishing the record, or the event is cancelled, before 2027-03-01.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "probability": 0.45
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": {
+     "seal": "d4e7bf6a8a0613287c42eb9877041c8b9dc717f0e4d4bee4fe9d4ac7df173c2b",
+     "reason": "Wording: says that a suborbital test does not count."
+    }
+   },
+   "canonical": "{\"baseline\":{\"market\":null,\"model\":{\"id\":\"example/cold-model-1\",\"probability\":0.45,\"prompt_id\":\"baseline-test-1\",\"prompt_sha256\":\"76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873\"},\"model_absent\":null},\"criteria\":{\"source\":\"the Example Agency\",\"source_url\":\"https://agency.example.invalid/launches\",\"text\":\"Resolves yes if the Example Agency records that it happened on or before 2027-03-01; no otherwise.\"},\"forecast\":\"Yes: Does the Example Agency launch its sample probe to orbit, not a suborbital test, on or before 2027-03-01, as recorded by the Example Agency?\",\"kind\":\"seal\",\"label\":\"TEST: fictional launch: does the Example Agency launch its sample probe to orbit, not a suborbital test, on or before 2027-03-01, as recorded by the Example Agency?\",\"prev\":\"97e3f9fb46024dc3082d32a585462e547f13255d8379e389ba49eb093d6fdf68\",\"probability\":0.35,\"supersedes\":{\"reason\":\"Wording: says that a suborbital test does not count.\",\"seal\":\"d4e7bf6a8a0613287c42eb9877041c8b9dc717f0e4d4bee4fe9d4ac7df173c2b\"},\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Agency stops publishing the record, or the event is cancelled, before 2027-03-01.\",\"window_end\":\"2027-03-01\"}",
+   "sha256": "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190"
+  },
+  {
+   "name": "settlement-auto",
+   "object": {
+    "v": 2,
+    "kind": "settlement",
+    "prev": "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190",
+    "seal": "ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b",
+    "resolution": "yes",
+    "settled": "2026-12-17",
+    "outcome": "Yes: “the Board lowered the sample rate” (bank.example.invalid, 2026-12-17).",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-17",
+    "evidence": [
+     {
+      "url": "https://bank.example.invalid/decisions/2026-12-17",
+      "quote": "the Board lowered the sample rate",
+      "date": "2026-12-17",
+      "read_by": "example/reader-a"
+     },
+     {
+      "url": "https://bank.example.invalid/decisions/2026-12-17",
+      "quote": "lowered the sample rate by 25 basis points",
+      "date": "2026-12-17",
+      "read_by": "example/reader-b"
+     }
+    ],
+    "settled_via": "auto",
+    "settled_by": "auto_settle",
+    "supersedes": null
+   },
+   "canonical": "{\"evidence\":[{\"date\":\"2026-12-17\",\"quote\":\"the Board lowered the sample rate\",\"read_by\":\"example/reader-a\",\"url\":\"https://bank.example.invalid/decisions/2026-12-17\"},{\"date\":\"2026-12-17\",\"quote\":\"lowered the sample rate by 25 basis points\",\"read_by\":\"example/reader-b\",\"url\":\"https://bank.example.invalid/decisions/2026-12-17\"}],\"kind\":\"settlement\",\"outcome\":\"Yes: “the Board lowered the sample rate” (bank.example.invalid, 2026-12-17).\",\"prev\":\"49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190\",\"resolution\":\"yes\",\"seal\":\"ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b\",\"settled\":\"2026-12-17\",\"settled_by\":\"auto_settle\",\"settled_via\":\"auto\",\"source_url\":\"https://bank.example.invalid/decisions/2026-12-17\",\"supersedes\":null,\"v\":2}",
+   "sha256": "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc"
+  },
+  {
+   "name": "dispute-opened",
+   "object": {
+    "v": 2,
+    "kind": "dispute",
+    "prev": "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
+    "target": "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
+    "status": "opened",
+    "opens": null,
+    "claim": "The quoted decision was a draft; the Board's final statement kept the rate.",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-18-final",
+    "raised_by": "public",
+    "remedy": null
+   },
+   "canonical": "{\"claim\":\"The quoted decision was a draft; the Board's final statement kept the rate.\",\"kind\":\"dispute\",\"opens\":null,\"prev\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\",\"raised_by\":\"public\",\"remedy\":null,\"source_url\":\"https://bank.example.invalid/decisions/2026-12-18-final\",\"status\":\"opened\",\"target\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\",\"v\":2}",
+   "sha256": "43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d"
+  },
+  {
+   "name": "settlement-correction",
+   "object": {
+    "v": 2,
+    "kind": "settlement",
+    "prev": "43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d",
+    "seal": "ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b",
+    "resolution": "no",
+    "settled": "2026-12-18",
+    "outcome": "No: the Board's final statement kept the sample rate unchanged (Example Bank, 2026-12-18).",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-18-final",
+    "evidence": [
+     {
+      "url": "https://bank.example.invalid/decisions/2026-12-18-final",
+      "quote": "the Board kept the sample rate unchanged",
+      "date": "2026-12-18",
+      "read_by": "person"
+     }
+    ],
+    "settled_via": "person",
+    "settled_by": "timepoint-operator",
+    "supersedes": {
+     "settlement": "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
+     "dispute": "43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d"
+    }
+   },
+   "canonical": "{\"evidence\":[{\"date\":\"2026-12-18\",\"quote\":\"the Board kept the sample rate unchanged\",\"read_by\":\"person\",\"url\":\"https://bank.example.invalid/decisions/2026-12-18-final\"}],\"kind\":\"settlement\",\"outcome\":\"No: the Board's final statement kept the sample rate unchanged (Example Bank, 2026-12-18).\",\"prev\":\"43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d\",\"resolution\":\"no\",\"seal\":\"ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b\",\"settled\":\"2026-12-18\",\"settled_by\":\"timepoint-operator\",\"settled_via\":\"person\",\"source_url\":\"https://bank.example.invalid/decisions/2026-12-18-final\",\"supersedes\":{\"dispute\":\"43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d\",\"settlement\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\"},\"v\":2}",
+   "sha256": "941715ef0fa905dce53d086be7a79af3d9a0515ca1d629dacd3561748930d626"
+  },
+  {
+   "name": "dispute-upheld",
+   "object": {
+    "v": 2,
+    "kind": "dispute",
+    "prev": "941715ef0fa905dce53d086be7a79af3d9a0515ca1d629dacd3561748930d626",
+    "target": "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
+    "status": "upheld",
+    "opens": "43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d",
+    "claim": "Upheld: the first settlement read a draft. The corrected settlement stands.",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-18-final",
+    "raised_by": "public",
+    "remedy": "941715ef0fa905dce53d086be7a79af3d9a0515ca1d629dacd3561748930d626"
+   },
+   "canonical": "{\"claim\":\"Upheld: the first settlement read a draft. The corrected settlement stands.\",\"kind\":\"dispute\",\"opens\":\"43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d\",\"prev\":\"941715ef0fa905dce53d086be7a79af3d9a0515ca1d629dacd3561748930d626\",\"raised_by\":\"public\",\"remedy\":\"941715ef0fa905dce53d086be7a79af3d9a0515ca1d629dacd3561748930d626\",\"source_url\":\"https://bank.example.invalid/decisions/2026-12-18-final\",\"status\":\"upheld\",\"target\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\",\"v\":2}",
+   "sha256": "417a8023ef2d3fbe452ce8b27eb36898c7ce2a0eab72ddf109f56d9c08e4b000"
+  },
+  {
+   "name": "settlement-void",
+   "object": {
+    "v": 2,
+    "kind": "settlement",
+    "prev": "417a8023ef2d3fbe452ce8b27eb36898c7ce2a0eab72ddf109f56d9c08e4b000",
+    "seal": "97e3f9fb46024dc3082d32a585462e547f13255d8379e389ba49eb093d6fdf68",
+    "resolution": "void",
+    "settled": "2027-01-10",
+    "outcome": "Void: the Example Café closed for good on 2027-01-10; the void rule applies.",
+    "source_url": "https://cafe.example.invalid/news/closing",
+    "evidence": [
+     {
+      "url": "https://cafe.example.invalid/news/closing",
+      "quote": "we are closing for good and will not open a second shop",
+      "date": "2027-01-10",
+      "read_by": "person"
+     }
+    ],
+    "settled_via": "person",
+    "settled_by": "timepoint-operator",
+    "supersedes": null
+   },
+   "canonical": "{\"evidence\":[{\"date\":\"2027-01-10\",\"quote\":\"we are closing for good and will not open a second shop\",\"read_by\":\"person\",\"url\":\"https://cafe.example.invalid/news/closing\"}],\"kind\":\"settlement\",\"outcome\":\"Void: the Example Café closed for good on 2027-01-10; the void rule applies.\",\"prev\":\"417a8023ef2d3fbe452ce8b27eb36898c7ce2a0eab72ddf109f56d9c08e4b000\",\"resolution\":\"void\",\"seal\":\"97e3f9fb46024dc3082d32a585462e547f13255d8379e389ba49eb093d6fdf68\",\"settled\":\"2027-01-10\",\"settled_by\":\"timepoint-operator\",\"settled_via\":\"person\",\"source_url\":\"https://cafe.example.invalid/news/closing\",\"supersedes\":null,\"v\":2}",
+   "sha256": "82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a"
+  }
+ ]
+}

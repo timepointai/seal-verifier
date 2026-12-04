@@ -1,0 +1,58 @@
+{
+ "about": "Two daily roots over log.json. The first covers the genesis through the re-seal (records 0 to 4); the second covers the rest and names the first. Leaves are the record hashes in chain order. The hash of each root record is what is stamped on the OpenTimestamps calendars.",
+ "roots": [
+  {
+   "name": "root-day-1",
+   "object": {
+    "v": 2,
+    "kind": "daily_root",
+    "day": "2026-12-05",
+    "prev_root": null,
+    "first": "16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a",
+    "head": "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190",
+    "count": 5,
+    "root": "24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b"
+   },
+   "canonical": "{\"count\":5,\"day\":\"2026-12-05\",\"first\":\"16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a\",\"head\":\"49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190\",\"kind\":\"daily_root\",\"prev_root\":null,\"root\":\"24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b\",\"v\":2}",
+   "sha256": "18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd",
+   "leaves": [
+    "16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a",
+    "d4e7bf6a8a0613287c42eb9877041c8b9dc717f0e4d4bee4fe9d4ac7df173c2b",
+    "ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b",
+    "97e3f9fb46024dc3082d32a585462e547f13255d8379e389ba49eb093d6fdf68",
+    "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190"
+   ]
+  },
+  {
+   "name": "root-day-2",
+   "object": {
+    "v": 2,
+    "kind": "daily_root",
+    "day": "2026-12-18",
+    "prev_root": "18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd",
+    "first": "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
+    "head": "82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a",
+    "count": 5,
+    "root": "5a938c090541b59a700614af5536528a2d24a75e6f03e9cdc2672e29cb7b2b61"
+   },
+   "canonical": "{\"count\":5,\"day\":\"2026-12-18\",\"first\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\",\"head\":\"82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a\",\"kind\":\"daily_root\",\"prev_root\":\"18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd\",\"root\":\"5a938c090541b59a700614af5536528a2d24a75e6f03e9cdc2672e29cb7b2b61\",\"v\":2}",
+   "sha256": "d4c3de4ba23e4f9862f76070a330277396d395aaf2231f0d3d7313bbe6ca3fe3",
+   "leaves": [
+    "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
+    "43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d",
+    "941715ef0fa905dce53d086be7a79af3d9a0515ca1d629dacd3561748930d626",
+    "417a8023ef2d3fbe452ce8b27eb36898c7ce2a0eab72ddf109f56d9c08e4b000",
+    "82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a"
+   ]
+  }
+ ],
+ "inclusion": {
+  "hash": "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190",
+  "index": 4,
+  "count": 5,
+  "proof": [
+   "2b60d8110c6d0c24422c3d2622f8b7cb7811f1bd7c8ead411fd6933a8d72dbfa"
+  ],
+  "root": "24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b"
+ }
+}
