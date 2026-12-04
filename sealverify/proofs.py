@@ -24,6 +24,11 @@ def check_proof(url, digest, ctx):
         raw = ctx.feed.get_bytes(url)
     except FeedError as error:
         return UNAVAILABLE, f"could not download: {error}", None
+    return check_proof_bytes(raw, digest, ctx)
+
+
+def check_proof_bytes(raw, digest, ctx):
+    """(status, detail, verified BlockHeader or None) for proof bytes already in hand."""
     try:
         timestamp = load_timestamp(raw, digest)
     except ValueError as error:

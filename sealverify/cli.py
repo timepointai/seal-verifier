@@ -1,4 +1,5 @@
-"""python -m sealverify [verify] (<seal_id> ... | --all)"""
+"""python -m sealverify [verify] (<seal_id> ... | --all)
+   python -m sealverify roots [--repo DIR] [--offline]"""
 
 import argparse
 import json
@@ -62,7 +63,12 @@ def print_report(report, out):
 
 
 def main(argv=None, out=sys.stdout, ctx=None):
-    args = parse_args(sys.argv[1:] if argv is None else argv)
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "roots":
+        from . import roots
+
+        return roots.main(argv[1:], out=out, ctx=ctx)
+    args = parse_args(argv)
     if ctx is None:
         ctx = Context(Feed(args.base), headers=None if args.no_bitcoin else ExplorerHeaders(), upgrade=args.upgrade)
     feed = ctx.feed

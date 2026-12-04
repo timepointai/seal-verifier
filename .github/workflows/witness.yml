@@ -1,0 +1,66 @@
+name: witness
+
+# Commits each of Timepoint's daily seal-log roots to roots/ (see README,
+# "Daily roots and the git witness"). Day D's root must be committed by
+# D+1 01:00 UTC; the 00:20 and 00:45 runs aim at that, the hourly run catches up.
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+    - cron: "45 0 * * *"
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: witness
+  cancel-in-progress: false
+
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Witness new roots
+        id: witness
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set +e
+          python -m sealverify.witness --repo . --commit
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+            echo "nothing new to push"
+            exit 0
+          fi
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git push "$remote" HEAD:main; then
+            git fetch "https://github.com/${GITHUB_REPOSITORY}.git" main
+            git rebase --committer-date-is-author-date FETCH_HEAD
+            git push "$remote" HEAD:main
+          fi
+
+      - name: Fail loudly on a conflict or an invalid root
+        env:
+          STATUS: ${{ steps.witness.outputs.status }}
+        run: |
+          if [ "$STATUS" != "0" ]; then
+            echo "::error::witness exited $STATUS; see the log above and roots/CONFLICTS.md"
+            exit 1
+          fi

@@ -1,0 +1,21 @@
+{
+ "about": "GET /public/v1/log/roots as the server shapes it (crates/pro-api/src/public_v1_shapes/log-roots.json), filled with the two daily roots of tests/fixtures/v2/daily-root.json. proofs are null (not stamped yet).",
+ "items": [
+  {
+   "day": "2026-12-05",
+   "hash": "18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd",
+   "canonical": "{\"count\":5,\"day\":\"2026-12-05\",\"first\":\"16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a\",\"head\":\"49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190\",\"kind\":\"daily_root\",\"prev_root\":null,\"root\":\"24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b\",\"v\":2}",
+   "first_seq": 0,
+   "last_seq": 4,
+   "proofs": null
+  },
+  {
+   "day": "2026-12-18",
+   "hash": "d4c3de4ba23e4f9862f76070a330277396d395aaf2231f0d3d7313bbe6ca3fe3",
+   "canonical": "{\"count\":5,\"day\":\"2026-12-18\",\"first\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\",\"head\":\"82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a\",\"kind\":\"daily_root\",\"prev_root\":\"18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd\",\"root\":\"5a938c090541b59a700614af5536528a2d24a75e6f03e9cdc2672e29cb7b2b61\",\"v\":2}",
+   "first_seq": 5,
+   "last_seq": 9,
+   "proofs": null
+  }
+ ]
+}

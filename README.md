@@ -42,7 +42,7 @@ Checked:
 
 Not checked yet:
 
-- **Chaining.** v1 seals are independent: nothing links one seal to the next, so this tool cannot tell whether a seal was quietly dropped or replaced before anyone looked. The next format (v2) adds a hash chain (`prev`), a genesis record with a Merkle root over every v1 hash, and a daily root stamped on Bitcoin. `sealverify/v2.py` has the Merkle and chain primitives and `tests/test_v2_vectors.py` the draft vectors (skipped by default, `SEALVERIFY_V2=1` to run); the checks are not wired in yet.
+- **Chaining.** v1 seals are independent: nothing links one seal to the next, so this tool cannot tell whether a seal was quietly dropped or replaced before anyone looked. The next format (v2) adds a hash chain (`prev`), a genesis record with a Merkle root over every v1 hash, and a daily root stamped on Bitcoin. `python -m sealverify roots` already checks the daily roots against the git witness and Bitcoin (see below). `sealverify/v2.py` has the Merkle and chain primitives and `tests/test_v2_vectors.py` the draft vectors (skipped by default, `SEALVERIFY_V2=1` to run); the checks are not wired in yet.
 - **Baselines.** v1 seals do not commit to a baseline (a model's or market's probability at seal time), so the tool cannot say whether the forecast beat one.
 - **Settlements.** In v1 the settlement (`resolution`, `outcome`, `source_url`) is a claim by Timepoint, not hashed or timestamped. The tool prints it; check the `source_url` yourself.
 - **Resolution criteria and void rules.** Not committed in v1.
@@ -52,6 +52,29 @@ Trust assumptions:
 - **Block identity.** The tool trusts the explorers to report which block is at height N (it checks the header itself). To remove that, run `--no-bitcoin` and check the reported height against your own node, or use the `ots verify` client with a node.
 - **Block time.** Bitcoin block timestamps can be off by up to about two hours. "Sealed before" means "existed before this block"; the honest bound is the block time plus that tolerance.
 - **The feed.** The tool reads only what the public feed serves. A seal that was never published cannot be checked; a seal removed from the feed is caught only by the v2 chain.
+
+## Daily roots and the git witness
+
+Once the v2 log is live, Timepoint closes each UTC day that has new log records with a `daily_root` record: a Merkle root over that day's record hashes, linked to the previous day's root by `prev_root`. The server lists every root, oldest first, at `GET https://app.timepointai.com/public/v1/log/roots` (each item: `day`, `hash`, the exact `canonical` text whose SHA-256 is `hash`, `first_seq`, `last_seq`, and the two OpenTimestamps `proofs` once stamped). Until the log is live that endpoint returns 404, and both tools below say so and stop.
+
+A root only helps if Timepoint cannot quietly replace it later. So each root is witnessed in two places it does not control alone:
+
+- **Git, by 01:00 UTC on D+1.** The `witness` workflow in this repository (`.github/workflows/witness.yml`) runs at 00:20 and 00:45 UTC and hourly as a catch-up. It fetches the roots and, for each one not yet here, appends one line to `roots/YYYY/YYYY-MM.jsonl` (RFC 8785 canonical JSON: `day`, `root`, `hash`, `prev_root`, `first`, `head`, `count`, `first_seq`, `last_seq`, `canonical`, as served) and commits it as `witness: root <day> <hash12>`. Lines are never rewritten or deleted. If the server later serves a different root for a day already here, or stops serving it, the witnessed line stays, the difference is recorded in `roots/CONFLICTS.md`, and the job fails. A daily root is immutable, so a conflict means the log was rewritten.
+- **Bitcoin, by 00:00 UTC on D+3.** The hash of the root record is stamped on two OpenTimestamps calendars, like a seal.
+
+Check them:
+
+```
+git clone https://github.com/timepointai/seal-verifier && cd seal-verifier
+python -m sealverify roots              # served roots vs. this repo's history and Bitcoin
+python -m sealverify roots --offline    # only the witnessed lines and their commit times
+```
+
+For each root it checks that `hash` is the SHA-256 of the canonical root record, that `prev_root` names the previous root, that the served root matches the witnessed line, that the earliest commit adding the line (`git log --format=%cI -- roots/`) is no later than D+1 01:00 UTC, and that both proofs reach a Bitcoin block by D+3 00:00 UTC (plus the two-hour block-time tolerance). A root that is late, missing past its deadline, conflicting or unattested is `FAILED`; one still inside its deadlines is `INCOMPLETE`. Exit codes are those of `verify`. It needs a full clone: a shallow one is refused, because its oldest commit would appear to add every line.
+
+What the commit time is worth. A git commit's timestamp is written by whoever makes the commit, so it is a claim, not a proof: the account that pushes here could backdate a commit, or rewrite history and force-push. The witness is credible for other reasons. The repository is public, so once a root is pushed anyone may have fetched it, and a rewrite cannot reach their copies. The commits are made by GitHub Actions, whose run history shows when each run happened (for as long as GitHub keeps it; the owner can delete runs, so it is supporting evidence, not proof). And the Bitcoin stamp, two days later, bounds the same hash independently. A root is only as safe as its copies: if you depend on these seals, watch or fork this repository, or fetch it on your own schedule, so that you hold the roots in a place Timepoint cannot touch. A difference between your copy and this one is evidence on its own.
+
+Limits: scheduled GitHub Actions runs can start late under load (the two early runs leave room for that), and the D+1 check is run against whatever history your clone holds.
 
 ## Seal format (v1)
 
@@ -67,6 +90,9 @@ python -m sealverify [verify] (<seal_id> ... | --all)
   --no-bitcoin   do not fetch block headers from explorers
   --upgrade      ask the calendars to finish pending proofs
   --json         one JSON report per seal
+
+python -m sealverify roots [--repo DIR] [--offline] [--no-bitcoin] [--json] [--base URL]
+python -m sealverify.witness [--repo DIR] [--commit] [--base URL]   # what the workflow runs
 ```
 
 The public list is rate limited (60 requests a minute per IP); `--all` backs off and takes about a minute and a half for 42 seals.
