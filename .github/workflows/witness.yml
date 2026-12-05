@@ -38,7 +38,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install the pinned wheels
-        run: python -m pip install --require-hashes --only-binary :all: --no-deps -r requirements-witness.txt
+        run: |
+          python -m pip install --require-hashes --only-binary :all: --no-deps -r requirements-witness.txt
 
       - name: Fetch, append and stamp new roots (no credentials)
         id: witness
@@ -51,7 +52,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # -S: no site-packages, no .pth files, no sitecustomize; this step needs only the standard library.
-        run: python -S -m sealverify.witness publish --repo . --plan "$RUNNER_TEMP/witness-plan.json" --github-repo "$GITHUB_REPOSITORY" --branch main
+        run: |
+          python -S -m sealverify.witness publish --repo . --plan "$RUNNER_TEMP/witness-plan.json" --github-repo "$GITHUB_REPOSITORY" --branch main
 
       - name: Fail loudly on a conflict or an invalid root
         env:
