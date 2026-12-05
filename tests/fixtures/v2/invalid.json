@@ -1,0 +1,1022 @@
+{
+ "about": "Objects the schema refuses, each with a fragment of the reason. A refused object has no hash. Read number tokens as written: 2.0 is not the integer 2.",
+ "cases": [
+  {
+   "name": "a run id is not a field",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null,
+    "run_id": "0b8f6c1e-58a4-4f0e-9d0b-1c2d3e4f5a6b"
+   },
+   "error": "unknown ['run_id']"
+  },
+  {
+   "name": "models are not a field",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null,
+    "models": {
+     "planning": "example/model"
+    }
+   },
+   "error": "unknown ['models']"
+  },
+  {
+   "name": "the v1 probability is not a field",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null,
+    "probability": 0.2
+   },
+   "error": "unknown ['probability']"
+  },
+  {
+   "name": "a UUID in free text",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if run 0b8f6c1e-58a4-4f0e-9d0b-1c2d3e4f5a6b is withdrawn.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "UUID"
+  },
+  {
+   "name": "a UUID without dashes",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if run 0f8e1c2a3b4d4e5f8a9b0c1d2e3f4a5b is withdrawn.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "UUID"
+  },
+  {
+   "name": "a UUID in fullwidth digits",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if run \uff10b8f6c1e-58a4-4f0e-9d0b-1c2d3e4f5a6b is withdrawn.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "UUID"
+  },
+  {
+   "name": "an email address in free text",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if someone@example.invalid says so.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "email"
+  },
+  {
+   "name": "an email address with a fullwidth at sign",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if someone\uff20example.invalid says so.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "email"
+  },
+  {
+   "name": "a line separator U+2028",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if line one\u2028line two.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "separator"
+  },
+  {
+   "name": "a right-to-left override U+202E",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if x\u202ey closes.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "format"
+  },
+  {
+   "name": "a zero-width space U+200B",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if Example\u200bBank closes.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "format"
+  },
+  {
+   "name": "text that is not NFC",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the cafe\u0301 closes.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "NFC"
+  },
+  {
+   "name": "no baseline and no reason",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": null,
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "model_absent"
+  },
+  {
+   "name": "a baseline with no hash of the raw responses",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "missing ['raw_response_sha256']"
+  },
+  {
+   "name": "a baseline with no samples",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 0,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "n_samples"
+  },
+  {
+   "name": "supersedes left out",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    }
+   },
+   "error": "missing ['supersedes']"
+  },
+  {
+   "name": "prev left null",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": null,
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "prev"
+  },
+  {
+   "name": "a private seal",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "private",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "public"
+  },
+  {
+   "name": "v as a string",
+   "object": {
+    "v": "2",
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "integer 2"
+  },
+  {
+   "name": "v written 2.0",
+   "object": {
+    "v": 2.0,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "integer 2"
+  },
+  {
+   "name": "a probability written 2000.0",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000.0,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "without a fraction"
+  },
+  {
+   "name": "a probability as a fraction of one",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 0.2,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "without a fraction"
+  },
+  {
+   "name": "a probability above 10000",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 10001,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "0 to 10000"
+  },
+  {
+   "name": "a probability of true",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": true,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "integer"
+  },
+  {
+   "name": "sealed on the day the window ends",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-20T00:00:00Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://bank.example.invalid/decisions"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "before the day its window ends"
+  },
+  {
+   "name": "a source URL that is not ASCII",
+   "object": {
+    "v": 2,
+    "kind": "seal",
+    "visibility": "public",
+    "label": "TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "forecast": "Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?",
+    "probability_bp": 2000,
+    "window_end": "2026-12-20",
+    "sealed_at": "2026-12-05T15:00:10Z",
+    "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "criteria": {
+     "text": "Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.",
+     "source": "the Example Bank",
+     "source_url": "https://b\u0430nk.example.invalid/"
+    },
+    "void_rule": "Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.",
+    "baseline": {
+     "model": {
+      "id": "example/cold-model-1",
+      "prompt_id": "baseline-test-1",
+      "prompt_sha256": "76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873",
+      "raw_response_sha256": "638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9",
+      "temperature_milli": 0,
+      "n_samples": 1,
+      "probability_bp": 3000
+     },
+     "model_absent": null,
+     "market": null
+    },
+    "supersedes": null
+   },
+   "error": "ASCII"
+  },
+  {
+   "name": "a settlement by a person signed as the sweep",
+   "object": {
+    "v": 2,
+    "kind": "settlement",
+    "prev": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+    "seal": "231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee",
+    "resolution": "no",
+    "settled": "2026-12-18",
+    "outcome": "No: the Board's final statement kept the sample rate unchanged (Example Bank, 2026-12-18).",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-18-final",
+    "evidence": [
+     {
+      "url": "https://bank.example.invalid/decisions/2026-12-18-final",
+      "quote": "the Board kept the sample rate unchanged",
+      "date": "2026-12-18",
+      "read_by": "person"
+     }
+    ],
+    "settled_via": "person",
+    "settled_by": "auto_settle",
+    "supersedes": {
+     "settlement": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+     "dispute": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e"
+    }
+   },
+   "error": "auto_settle"
+  },
+  {
+   "name": "a settlement signed with a free handle",
+   "object": {
+    "v": 2,
+    "kind": "settlement",
+    "prev": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+    "seal": "231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee",
+    "resolution": "no",
+    "settled": "2026-12-18",
+    "outcome": "No: the Board's final statement kept the sample rate unchanged (Example Bank, 2026-12-18).",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-18-final",
+    "evidence": [
+     {
+      "url": "https://bank.example.invalid/decisions/2026-12-18-final",
+      "quote": "the Board kept the sample rate unchanged",
+      "date": "2026-12-18",
+      "read_by": "person"
+     }
+    ],
+    "settled_via": "person",
+    "settled_by": "someone-else",
+    "supersedes": {
+     "settlement": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+     "dispute": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e"
+    }
+   },
+   "error": "timepoint-operator"
+  },
+  {
+   "name": "an outcome that contradicts its resolution",
+   "object": {
+    "v": 2,
+    "kind": "settlement",
+    "prev": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+    "seal": "231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee",
+    "resolution": "yes",
+    "settled": "2026-12-18",
+    "outcome": "No: the Board's final statement kept the sample rate unchanged (Example Bank, 2026-12-18).",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-18-final",
+    "evidence": [
+     {
+      "url": "https://bank.example.invalid/decisions/2026-12-18-final",
+      "quote": "the Board kept the sample rate unchanged",
+      "date": "2026-12-18",
+      "read_by": "person"
+     }
+    ],
+    "settled_via": "person",
+    "settled_by": "timepoint-operator",
+    "supersedes": {
+     "settlement": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+     "dispute": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e"
+    }
+   },
+   "error": "Yes:"
+  },
+  {
+   "name": "a settlement dated 2000-01-01",
+   "object": {
+    "v": 2,
+    "kind": "settlement",
+    "prev": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+    "seal": "231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee",
+    "resolution": "no",
+    "settled": "2000-01-01",
+    "outcome": "No: the Board's final statement kept the sample rate unchanged (Example Bank, 2026-12-18).",
+    "source_url": "https://bank.example.invalid/decisions/2026-12-18-final",
+    "evidence": [
+     {
+      "url": "https://bank.example.invalid/decisions/2026-12-18-final",
+      "quote": "the Board kept the sample rate unchanged",
+      "date": "2026-12-18",
+      "read_by": "person"
+     }
+    ],
+    "settled_via": "person",
+    "settled_by": "timepoint-operator",
+    "supersedes": {
+     "settlement": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+     "dispute": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e"
+    }
+   },
+   "error": "before 2026-10-16"
+  }
+ ]
+}

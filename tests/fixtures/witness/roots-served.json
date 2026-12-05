@@ -1,20 +1,28 @@
 {
- "about": "GET /public/v1/log/roots as the server shapes it (crates/pro-api/src/public_v1_shapes/log-roots.json), filled with the two daily roots of tests/fixtures/v2/daily-root.json. proofs are null (not stamped yet).",
+ "about": "GET /public/v1/log/roots as the server shapes it (crates/pro-api/src/public_v1_shapes/log-roots.json), filled with the three daily roots of tests/fixtures/v2/daily-root.json. proofs are null (not stamped yet).",
  "items": [
   {
    "day": "2026-12-05",
-   "hash": "18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd",
-   "canonical": "{\"count\":5,\"day\":\"2026-12-05\",\"first\":\"16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a\",\"head\":\"49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190\",\"kind\":\"daily_root\",\"prev_root\":null,\"root\":\"24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b\",\"v\":2}",
+   "hash": "dd4719a62d36a76267dbb0383ab4c4a1890dc367211439abdb55d14fa44c30ec",
+   "canonical": "{\"count\":6,\"day\":\"2026-12-05\",\"first\":\"d97bcab9e62a4f457d615f2dfced33e0e09635c1cec734be53c54f19dc80e148\",\"head\":\"cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e\",\"kind\":\"daily_root\",\"prev_root\":null,\"root\":\"251bb51556ddf0511dd0d917237605a08a4245d56566cc4db7ec8d4e81c62daa\",\"v\":2}",
    "first_seq": 0,
-   "last_seq": 4,
+   "last_seq": 5,
+   "proofs": null
+  },
+  {
+   "day": "2026-12-17",
+   "hash": "5b0b96c30ffac127d5dc3c3056f97a6021a65583aa19bc117a4d1c2595d7091d",
+   "canonical": "{\"count\":1,\"day\":\"2026-12-17\",\"first\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\",\"head\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\",\"kind\":\"daily_root\",\"prev_root\":\"dd4719a62d36a76267dbb0383ab4c4a1890dc367211439abdb55d14fa44c30ec\",\"root\":\"68180b1b510ad1aa5fbe6db31d69822947e0e5d5c240d0426d0b1776834f1d44\",\"v\":2}",
+   "first_seq": 6,
+   "last_seq": 6,
    "proofs": null
   },
   {
    "day": "2026-12-18",
-   "hash": "d4c3de4ba23e4f9862f76070a330277396d395aaf2231f0d3d7313bbe6ca3fe3",
-   "canonical": "{\"count\":5,\"day\":\"2026-12-18\",\"first\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\",\"head\":\"82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a\",\"kind\":\"daily_root\",\"prev_root\":\"18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd\",\"root\":\"5a938c090541b59a700614af5536528a2d24a75e6f03e9cdc2672e29cb7b2b61\",\"v\":2}",
-   "first_seq": 5,
-   "last_seq": 9,
+   "hash": "15c68b06d632ead1fcdf916cf60f031934e6b0b6d71174cccae6e0d5a503f2b4",
+   "canonical": "{\"count\":4,\"day\":\"2026-12-18\",\"first\":\"2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e\",\"head\":\"e246b3cab26a732235afbd07872444686606b4cf6b0b6c61d428603d94cb86a5\",\"kind\":\"daily_root\",\"prev_root\":\"5b0b96c30ffac127d5dc3c3056f97a6021a65583aa19bc117a4d1c2595d7091d\",\"root\":\"4d937d7bcc053f1df3b57bd174c7e3765a2f372350363fa0f6e3630d4c95120d\",\"v\":2}",
+   "first_seq": 7,
+   "last_seq": 10,
    "proofs": null
   }
  ]

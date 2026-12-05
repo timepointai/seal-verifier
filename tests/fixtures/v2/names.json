@@ -1,0 +1,176 @@
+{
+ "about": "The name check, for ports. `skeleton`: NFKC, replace each letter in `confusables` (a code point in hex to the Latin letter it reads as), NFKD and drop combining marks (category Mn), case fold, NFKC, then every run of characters that are not letters or digits becomes one space. A text names a blocked name when the name's skeleton (at least 4 letters or digits) occurs in the text's skeleton as whole words, or, for a name of two or more words, run together.",
+ "confusables": {
+  "0391": "A",
+  "0392": "B",
+  "0395": "E",
+  "0396": "Z",
+  "0397": "H",
+  "0399": "I",
+  "039A": "K",
+  "039C": "M",
+  "039D": "N",
+  "039F": "O",
+  "03A1": "P",
+  "03A4": "T",
+  "03A5": "Y",
+  "03A7": "X",
+  "03B9": "i",
+  "03BD": "v",
+  "03BF": "o",
+  "0405": "S",
+  "0406": "I",
+  "0408": "J",
+  "0410": "A",
+  "0412": "B",
+  "0415": "E",
+  "041A": "K",
+  "041C": "M",
+  "041D": "H",
+  "041E": "O",
+  "0420": "P",
+  "0421": "C",
+  "0422": "T",
+  "0423": "Y",
+  "0425": "X",
+  "0430": "a",
+  "0435": "e",
+  "043E": "o",
+  "0440": "p",
+  "0441": "c",
+  "0443": "y",
+  "0445": "x",
+  "0455": "s",
+  "0456": "i",
+  "0458": "j",
+  "04BB": "h",
+  "04CF": "l",
+  "0500": "D",
+  "0501": "d",
+  "051A": "Q",
+  "051B": "q",
+  "051C": "W",
+  "051D": "w"
+ },
+ "skeletons": [
+  {
+   "input": "Acme Corp",
+   "skeleton": "acme corp"
+  },
+  {
+   "input": "ACME  corp.",
+   "skeleton": "acme corp"
+  },
+  {
+   "input": "\u0410cme Corp",
+   "skeleton": "acme corp"
+  },
+  {
+   "input": "\uff21cme Corp",
+   "skeleton": "acme corp"
+  },
+  {
+   "input": "Acm\u0435 C\u043er\u0440",
+   "skeleton": "acme corp"
+  },
+  {
+   "input": "\u0391CME CORP",
+   "skeleton": "acme corp"
+  },
+  {
+   "input": "AcmeCorp",
+   "skeleton": "acmecorp"
+  },
+  {
+   "input": "Example Caf\u00e9",
+   "skeleton": "example cafe"
+  },
+  {
+   "input": "EXAMPLE CAFE\u0301",
+   "skeleton": "example cafe"
+  },
+  {
+   "input": "Stra\u00dfe 1",
+   "skeleton": "strasse 1"
+  }
+ ],
+ "cases": [
+  {
+   "text": "Void if Acme Corp closes.",
+   "blocked": [
+    "Acme Corp"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if ACME CORP closes.",
+   "blocked": [
+    "acme corp"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if \u0410cme Corp closes.",
+   "blocked": [
+    "Acme Corp"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if \uff21cme Corp closes.",
+   "blocked": [
+    "Acme Corp"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if Acm\u0435 C\u043er\u0440 closes.",
+   "blocked": [
+    "Acme Corp"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if \u0391cme-Corp closes.",
+   "blocked": [
+    "Acme Corp"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if AcmeCorp closes.",
+   "blocked": [
+    "Acme Corp"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if the Example Cafe closes.",
+   "blocked": [
+    "Example Caf\u00e9"
+   ],
+   "refused": true
+  },
+  {
+   "text": "Void if Acme closes.",
+   "blocked": [
+    "Acme Corp"
+   ],
+   "refused": false
+  },
+  {
+   "text": "Void if the corporation closes.",
+   "blocked": [
+    "Corp"
+   ],
+   "refused": false
+  },
+  {
+   "text": "Void if the war ends.",
+   "blocked": [
+    "War"
+   ],
+   "refused": false
+  }
+ ]
+}

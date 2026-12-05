@@ -1,0 +1,127 @@
+{
+ "about": "GET /public/v1/log as the server shapes it (crates/pro-api/src/public_v1_shapes/log.json), one page, filled with the records of tests/fixtures/v2/log.json. appended_at and proofs are left null.",
+ "items": [
+  {
+   "seq": 0,
+   "kind": "genesis",
+   "hash": "d97bcab9e62a4f457d615f2dfced33e0e09635c1cec734be53c54f19dc80e148",
+   "prev": null,
+   "canonical": "{\"as_of\":\"2026-12-04T14:29:19Z\",\"kind\":\"genesis\",\"prev\":null,\"v\":2,\"v1_count\":4,\"v1_root\":\"9a2fb21450c3b3760b14258b24febd665d71013c75f1b9722368d8793901180f\",\"v1_settled\":[\"2a14579d9292f5beb36eaa117d6be2b70db83928e590a5767da86529670b9a9a\"],\"withdrawn\":[{\"hash\":\"3141a094a1daad0659c35a87fa29c9044b02d8dc0fa227de6147d3be13e0d5b4\",\"replaced_by\":\"fef9fcaa7d9a128e9e4c277bd853c7c335f506fa328a8109fa3b56250fef11ae\"}]}",
+   "appended_at": null,
+   "seal_id": null,
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 1,
+   "kind": "settlement",
+   "hash": "04cc560a5cf487af2eba7dc1e2874e99865fe03318124765aeb6a1ce35cf429a",
+   "prev": "d97bcab9e62a4f457d615f2dfced33e0e09635c1cec734be53c54f19dc80e148",
+   "canonical": "{\"evidence\":[{\"date\":\"2026-12-01\",\"quote\":\"the Council kept the sample rule unchanged\",\"read_by\":\"person\",\"url\":\"https://council.example.invalid/decisions/2026-12-01\"}],\"kind\":\"settlement\",\"outcome\":\"No: the Example Council kept its sample rule unchanged (Example Council, 2026-12-01).\",\"prev\":\"d97bcab9e62a4f457d615f2dfced33e0e09635c1cec734be53c54f19dc80e148\",\"resolution\":\"no\",\"seal\":\"2a14579d9292f5beb36eaa117d6be2b70db83928e590a5767da86529670b9a9a\",\"settled\":\"2026-12-01\",\"settled_by\":\"timepoint-operator\",\"settled_via\":\"person\",\"source_url\":\"https://council.example.invalid/decisions/2026-12-01\",\"supersedes\":null,\"v\":2}",
+   "appended_at": null,
+   "seal_id": null,
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 2,
+   "kind": "seal",
+   "hash": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+   "prev": "04cc560a5cf487af2eba7dc1e2874e99865fe03318124765aeb6a1ce35cf429a",
+   "canonical": "{\"baseline\":{\"market\":{\"as_of\":\"2026-12-05T09:00:00Z\",\"source\":\"https://markets.example.invalid/sample-probe\",\"value_bp\":4150},\"model\":{\"id\":\"example/cold-model-1\",\"n_samples\":3,\"probability_bp\":5000,\"prompt_id\":\"baseline-test-1\",\"prompt_sha256\":\"76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873\",\"raw_response_sha256\":\"10ce2a9b2b8b7fbac84aeac560070ca02a83437a5503a94af06ed1752e2118a6\",\"temperature_milli\":1000},\"model_absent\":null},\"criteria\":{\"source\":\"the Example Agency\",\"source_url\":\"https://agency.example.invalid/launches\",\"text\":\"Resolves yes if the Example Agency records that it happened on or before 2027-03-01; no otherwise.\"},\"forecast\":\"Yes: Does the Example Agency launch its sample probe on or before 2027-03-01, as recorded by the Example Agency?\",\"kind\":\"seal\",\"label\":\"TEST: fictional launch: does the Example Agency launch its sample probe on or before 2027-03-01, as recorded by the Example Agency?\",\"prev\":\"04cc560a5cf487af2eba7dc1e2874e99865fe03318124765aeb6a1ce35cf429a\",\"probability_bp\":3500,\"sealed_at\":\"2026-12-05T15:00:00Z\",\"supersedes\":null,\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Agency stops publishing the record, or the event is cancelled, before 2027-03-01.\",\"window_end\":\"2027-03-01\"}",
+   "appended_at": null,
+   "seal_id": "seal_4b0eb974f141",
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 3,
+   "kind": "seal",
+   "hash": "231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee",
+   "prev": "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+   "canonical": "{\"baseline\":{\"market\":null,\"model\":{\"id\":\"example/cold-model-1\",\"n_samples\":1,\"probability_bp\":3000,\"prompt_id\":\"baseline-test-1\",\"prompt_sha256\":\"76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873\",\"raw_response_sha256\":\"638ba898db854242c28d9876f6787b8eb2a9f154a2c1b232c3daa8a72e433fa9\",\"temperature_milli\":0},\"model_absent\":null},\"criteria\":{\"source\":\"the Example Bank\",\"source_url\":\"https://bank.example.invalid/decisions\",\"text\":\"Resolves yes if the Example Bank records that it happened on or before 2026-12-20; no otherwise.\"},\"forecast\":\"Yes: Does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?\",\"kind\":\"seal\",\"label\":\"TEST: fictional rate decision: does the Example Bank change its sample rate on or before 2026-12-20, as recorded by the Example Bank?\",\"prev\":\"4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b\",\"probability_bp\":2000,\"sealed_at\":\"2026-12-05T15:00:10Z\",\"supersedes\":null,\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Bank stops publishing the record, or the event is cancelled, before 2026-12-20.\",\"window_end\":\"2026-12-20\"}",
+   "appended_at": null,
+   "seal_id": "seal_231400084106",
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 4,
+   "kind": "seal",
+   "hash": "37823459f1cfd512c066a56bf2e2395944d0c1106dbb2cc658b2b5a94e10466f",
+   "prev": "231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee",
+   "canonical": "{\"baseline\":{\"market\":null,\"model\":null,\"model_absent\":\"The baseline model was unavailable when this was sealed.\"},\"criteria\":{\"source\":\"the Example Caf\u00e9\",\"source_url\":null,\"text\":\"Resolves yes if the Example Caf\u00e9 records that it happened on or before 2027-06-30; no otherwise.\"},\"forecast\":\"Yes: Does the Example Caf\u00e9 open its second shop on or before 2027-06-30, as announced by the Example Caf\u00e9?\",\"kind\":\"seal\",\"label\":\"TEST: fictional caf\u00e9 opening: does the Example Caf\u00e9 open its second shop on or before 2027-06-30, as announced by the Example Caf\u00e9?\",\"prev\":\"231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee\",\"probability_bp\":6000,\"sealed_at\":\"2026-12-05T15:00:20Z\",\"supersedes\":null,\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Caf\u00e9 stops publishing the record, or the event is cancelled, before 2027-06-30.\",\"window_end\":\"2027-06-30\"}",
+   "appended_at": null,
+   "seal_id": "seal_37823459f1cf",
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 5,
+   "kind": "seal",
+   "hash": "cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e",
+   "prev": "37823459f1cfd512c066a56bf2e2395944d0c1106dbb2cc658b2b5a94e10466f",
+   "canonical": "{\"baseline\":{\"market\":null,\"model\":{\"id\":\"example/cold-model-1\",\"n_samples\":3,\"probability_bp\":4500,\"prompt_id\":\"baseline-test-1\",\"prompt_sha256\":\"76c181f4118def61b58a45ebc77ec5f924c38c704ecc2b5004c60cdca23d3873\",\"raw_response_sha256\":\"c30d74636c0b917ededee77500c6ccacdc8df9ffb4890a869a69a0c6b5b548ad\",\"temperature_milli\":1000},\"model_absent\":null},\"criteria\":{\"source\":\"the Example Agency\",\"source_url\":\"https://agency.example.invalid/launches\",\"text\":\"Resolves yes if the Example Agency records that it happened on or before 2027-03-01; no otherwise.\"},\"forecast\":\"Yes: Does the Example Agency launch its sample probe to orbit, not a suborbital test, on or before 2027-03-01, as recorded by the Example Agency?\",\"kind\":\"seal\",\"label\":\"TEST: fictional launch: does the Example Agency launch its sample probe to orbit, not a suborbital test, on or before 2027-03-01, as recorded by the Example Agency?\",\"prev\":\"37823459f1cfd512c066a56bf2e2395944d0c1106dbb2cc658b2b5a94e10466f\",\"probability_bp\":3500,\"sealed_at\":\"2026-12-05T18:30:00Z\",\"supersedes\":{\"dispute\":null,\"reason\":\"Wording: says that a suborbital test does not count.\",\"seal\":\"4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b\"},\"v\":2,\"visibility\":\"public\",\"void_rule\":\"Void if the Example Agency stops publishing the record, or the event is cancelled, before 2027-03-01.\",\"window_end\":\"2027-03-01\"}",
+   "appended_at": null,
+   "seal_id": "seal_cc7a5b161ef9",
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 6,
+   "kind": "settlement",
+   "hash": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+   "prev": "cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e",
+   "canonical": "{\"evidence\":[{\"date\":\"2026-12-17\",\"quote\":\"the Board lowered the sample rate\",\"read_by\":\"example/reader-a\",\"url\":\"https://bank.example.invalid/decisions/2026-12-17\"},{\"date\":\"2026-12-17\",\"quote\":\"lowered the sample rate by 25 basis points\",\"read_by\":\"example/reader-b\",\"url\":\"https://bank.example.invalid/decisions/2026-12-17\"}],\"kind\":\"settlement\",\"outcome\":\"Yes: \u201cthe Board lowered the sample rate\u201d (bank.example.invalid, 2026-12-17).\",\"prev\":\"cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e\",\"resolution\":\"yes\",\"seal\":\"231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee\",\"settled\":\"2026-12-17\",\"settled_by\":\"auto_settle\",\"settled_via\":\"auto\",\"source_url\":\"https://bank.example.invalid/decisions/2026-12-17\",\"supersedes\":null,\"v\":2}",
+   "appended_at": null,
+   "seal_id": null,
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 7,
+   "kind": "dispute",
+   "hash": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+   "prev": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+   "canonical": "{\"claim\":\"The quoted decision was a draft; the Board's final statement kept the rate.\",\"kind\":\"dispute\",\"opens\":null,\"prev\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\",\"raised_by\":\"public\",\"remedy\":null,\"source_url\":\"https://bank.example.invalid/decisions/2026-12-18-final\",\"status\":\"opened\",\"target\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\",\"v\":2}",
+   "appended_at": null,
+   "seal_id": null,
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 8,
+   "kind": "settlement",
+   "hash": "c4b53f39abe76f272b433c7d57d0e5b07847194800c326f91d313209e565fce1",
+   "prev": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+   "canonical": "{\"evidence\":[{\"date\":\"2026-12-18\",\"quote\":\"the Board kept the sample rate unchanged\",\"read_by\":\"person\",\"url\":\"https://bank.example.invalid/decisions/2026-12-18-final\"}],\"kind\":\"settlement\",\"outcome\":\"No: the Board's final statement kept the sample rate unchanged (Example Bank, 2026-12-18).\",\"prev\":\"2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e\",\"resolution\":\"no\",\"seal\":\"231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee\",\"settled\":\"2026-12-18\",\"settled_by\":\"timepoint-operator\",\"settled_via\":\"person\",\"source_url\":\"https://bank.example.invalid/decisions/2026-12-18-final\",\"supersedes\":{\"dispute\":\"2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e\",\"settlement\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\"},\"v\":2}",
+   "appended_at": null,
+   "seal_id": null,
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 9,
+   "kind": "dispute",
+   "hash": "897594cc48719843e95cbd8789c260d3252605edefd24d786b285b4ce51c7ded",
+   "prev": "c4b53f39abe76f272b433c7d57d0e5b07847194800c326f91d313209e565fce1",
+   "canonical": "{\"claim\":\"Upheld: the first settlement read a draft. The corrected settlement stands.\",\"kind\":\"dispute\",\"opens\":\"2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e\",\"prev\":\"c4b53f39abe76f272b433c7d57d0e5b07847194800c326f91d313209e565fce1\",\"raised_by\":\"public\",\"remedy\":\"c4b53f39abe76f272b433c7d57d0e5b07847194800c326f91d313209e565fce1\",\"source_url\":\"https://bank.example.invalid/decisions/2026-12-18-final\",\"status\":\"upheld\",\"target\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\",\"v\":2}",
+   "appended_at": null,
+   "seal_id": null,
+   "baseline_raw_responses": null,
+   "proofs": null
+  },
+  {
+   "seq": 10,
+   "kind": "settlement",
+   "hash": "e246b3cab26a732235afbd07872444686606b4cf6b0b6c61d428603d94cb86a5",
+   "prev": "897594cc48719843e95cbd8789c260d3252605edefd24d786b285b4ce51c7ded",
+   "canonical": "{\"evidence\":[{\"date\":\"2026-12-18\",\"quote\":\"we are closing for good and will not open a second shop\",\"read_by\":\"person\",\"url\":\"https://cafe.example.invalid/news/closing\"}],\"kind\":\"settlement\",\"outcome\":\"Void: the Example Caf\u00e9 closed for good on 2026-12-18; the void rule applies.\",\"prev\":\"897594cc48719843e95cbd8789c260d3252605edefd24d786b285b4ce51c7ded\",\"resolution\":\"void\",\"seal\":\"37823459f1cfd512c066a56bf2e2395944d0c1106dbb2cc658b2b5a94e10466f\",\"settled\":\"2026-12-18\",\"settled_by\":\"timepoint-operator\",\"settled_via\":\"person\",\"source_url\":\"https://cafe.example.invalid/news/closing\",\"supersedes\":null,\"v\":2}",
+   "appended_at": null,
+   "seal_id": null,
+   "baseline_raw_responses": null,
+   "proofs": null
+  }
+ ],
+ "next_after": null
+}

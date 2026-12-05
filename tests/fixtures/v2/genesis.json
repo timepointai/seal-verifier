@@ -1,5 +1,5 @@
 {
- "about": "The genesis record over the 42 public v1 seals in scripts/seal/seals.json at commit 82c8f98b (2026-12-04). A sample: the real genesis is built at cutover from every public v1 seal then listed, including the seals the server made at runtime.",
+ "about": "The genesis record over the 42 public v1 seals in scripts/seal/seals.json at commit 82c8f98b (2026-12-04), 3 of them settled in that file. A sample: the real genesis is built at cutover from every public v1 seal then listed, including the seals the server made at runtime, and every settlement then recorded.",
  "v1_hashes": [
   "4d9bbdb9f959eb4867c207a5c2604fee438b863f74e310d933ea22040ec64582",
   "be761ad37f5403f0e426e76b48f412aa339e7c85aae7f3a121713967f7c484a5",
@@ -89,6 +89,11 @@
   "fec745db9b4a6b7f6720180c11dca1df7819f1136940866ccd1466bdb05bd2c2"
  ],
  "as_of": "2026-12-04T14:29:19Z",
+ "v1_settled": [
+  "367520b845e695f5ca25f4ddc13e469994cd6eedc403dafb4627ee56258cf5b5",
+  "4d9bbdb9f959eb4867c207a5c2604fee438b863f74e310d933ea22040ec64582",
+  "cbb18f3771ec166bdc176e4323e3ba6e103cb0d6b7290f99497b8055fccbea6d"
+ ],
  "withdrawn": [
   {
    "hash": "4234a3b94635799f9180e8bcb34b23c3954c3dbdb730bddda8e3c7b5f195e69d",
@@ -107,6 +112,11 @@
   "as_of": "2026-12-04T14:29:19Z",
   "v1_count": 42,
   "v1_root": "0e7d43bfae35c31205b55ffdc38bb6c32196654c9139dfb6cc717de2826dc99e",
+  "v1_settled": [
+   "367520b845e695f5ca25f4ddc13e469994cd6eedc403dafb4627ee56258cf5b5",
+   "4d9bbdb9f959eb4867c207a5c2604fee438b863f74e310d933ea22040ec64582",
+   "cbb18f3771ec166bdc176e4323e3ba6e103cb0d6b7290f99497b8055fccbea6d"
+  ],
   "withdrawn": [
    {
     "hash": "4234a3b94635799f9180e8bcb34b23c3954c3dbdb730bddda8e3c7b5f195e69d",
@@ -118,8 +128,8 @@
    }
   ]
  },
- "canonical": "{\"as_of\":\"2026-12-04T14:29:19Z\",\"kind\":\"genesis\",\"prev\":null,\"v\":2,\"v1_count\":42,\"v1_root\":\"0e7d43bfae35c31205b55ffdc38bb6c32196654c9139dfb6cc717de2826dc99e\",\"withdrawn\":[{\"hash\":\"4234a3b94635799f9180e8bcb34b23c3954c3dbdb730bddda8e3c7b5f195e69d\",\"replaced_by\":\"5248385cf67413936527c815172c7381fb12a3420d02b1719b84d3c88a68be4b\"},{\"hash\":\"4cc517ea1e3add4df300b4583d5dacba866d0e574193b4cbe7a97c9ec9e37842\",\"replaced_by\":\"c2c52990b7addf9c67fbab41d9808d27f3fb0ab624973bc847679c06e0bce46d\"}]}",
- "sha256": "16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a",
+ "canonical": "{\"as_of\":\"2026-12-04T14:29:19Z\",\"kind\":\"genesis\",\"prev\":null,\"v\":2,\"v1_count\":42,\"v1_root\":\"0e7d43bfae35c31205b55ffdc38bb6c32196654c9139dfb6cc717de2826dc99e\",\"v1_settled\":[\"367520b845e695f5ca25f4ddc13e469994cd6eedc403dafb4627ee56258cf5b5\",\"4d9bbdb9f959eb4867c207a5c2604fee438b863f74e310d933ea22040ec64582\",\"cbb18f3771ec166bdc176e4323e3ba6e103cb0d6b7290f99497b8055fccbea6d\"],\"withdrawn\":[{\"hash\":\"4234a3b94635799f9180e8bcb34b23c3954c3dbdb730bddda8e3c7b5f195e69d\",\"replaced_by\":\"5248385cf67413936527c815172c7381fb12a3420d02b1719b84d3c88a68be4b\"},{\"hash\":\"4cc517ea1e3add4df300b4583d5dacba866d0e574193b4cbe7a97c9ec9e37842\",\"replaced_by\":\"c2c52990b7addf9c67fbab41d9808d27f3fb0ab624973bc847679c06e0bce46d\"}]}",
+ "sha256": "4def50b8f1209513e106925fe04c139dd46646abefdad60f66001660021a2245",
  "inclusion": {
   "hash": "5248385cf67413936527c815172c7381fb12a3420d02b1719b84d3c88a68be4b",
   "index": 10,

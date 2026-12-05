@@ -59,6 +59,10 @@ def check_proof_bytes(raw, digest, ctx):
             except BlockError as error:
                 problems.append(str(error))
                 continue
+            try:
+                header.check_work()
+            except BlockError as error:
+                return FAIL, f"header from {', '.join(sources)} has no valid proof of work: {error}", None
             if header.merkle_root != msg:
                 return (
                     FAIL,

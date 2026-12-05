@@ -2,7 +2,12 @@ name: witness
 
 # Commits each of Timepoint's daily seal-log roots to roots/ (see README,
 # "Daily roots and the git witness"). Day D's root must be committed by
-# D+1 01:00 UTC; the 00:20 and 00:45 runs aim at that, the hourly run catches up.
+# D+1 01:00 UTC; the 00:20 and 00:45 runs aim at that, the hourly run catches up
+# and upgrades the OpenTimestamps proofs of earlier lines.
+#
+# The commits are made through the GitHub API (createCommitOnBranch) with no
+# author, committer or date of our own, so GitHub dates and signs them
+# (web-flow). `python -m sealverify roots` accepts only such commits.
 
 on:
   schedule:
@@ -21,7 +26,7 @@ concurrency:
 jobs:
   witness:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,29 +37,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Witness new roots
+      - name: Install the pinned wheels
+        run: python -m pip install --require-hashes --only-binary :all: --no-deps -r requirements-witness.txt
+
+      - name: Fetch, append and stamp new roots (no credentials)
         id: witness
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           set +e
-          python -m sealverify.witness --repo . --commit
+          python -m sealverify.witness prepare --repo . --plan "$RUNNER_TEMP/witness-plan.json"
           echo "status=$?" >> "$GITHUB_OUTPUT"
 
-      - name: Push
+      - name: Commit through the GitHub API
         env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
-            echo "nothing new to push"
-            exit 0
-          fi
-          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if ! git push "$remote" HEAD:main; then
-            git fetch "https://github.com/${GITHUB_REPOSITORY}.git" main
-            git rebase --committer-date-is-author-date FETCH_HEAD
-            git push "$remote" HEAD:main
-          fi
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # -S: no site-packages, no .pth files, no sitecustomize; this step needs only the standard library.
+        run: python -S -m sealverify.witness publish --repo . --plan "$RUNNER_TEMP/witness-plan.json" --github-repo "$GITHUB_REPOSITORY" --branch main
 
       - name: Fail loudly on a conflict or an invalid root
         env:

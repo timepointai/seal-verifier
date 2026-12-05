@@ -1,58 +1,87 @@
 {
- "about": "Two daily roots over log.json. The first covers the genesis through the re-seal (records 0 to 4); the second covers the rest and names the first. Leaves are the record hashes in chain order. The hash of each root record is what is stamped on the OpenTimestamps calendars.",
+ "about": "Three daily roots over log.json: 2026-12-05 covers the genesis through the re-seal (records 0 to 5), 2026-12-17 covers the automatic settlement alone, 2026-12-18 covers the rest. Leaves are the record hashes in chain order. The hash of each root record is what is witnessed: `committed` is the time of the public git commit that carries it (by 01:00 UTC the next day), `stamped` the time of its Bitcoin attestation (by 00:00 UTC three days after its day).",
  "roots": [
   {
-   "name": "root-day-1",
+   "name": "root-1",
    "object": {
     "v": 2,
     "kind": "daily_root",
     "day": "2026-12-05",
     "prev_root": null,
-    "first": "16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a",
-    "head": "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190",
-    "count": 5,
-    "root": "24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b"
+    "first": "d97bcab9e62a4f457d615f2dfced33e0e09635c1cec734be53c54f19dc80e148",
+    "head": "cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e",
+    "count": 6,
+    "root": "251bb51556ddf0511dd0d917237605a08a4245d56566cc4db7ec8d4e81c62daa"
    },
-   "canonical": "{\"count\":5,\"day\":\"2026-12-05\",\"first\":\"16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a\",\"head\":\"49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190\",\"kind\":\"daily_root\",\"prev_root\":null,\"root\":\"24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b\",\"v\":2}",
-   "sha256": "18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd",
+   "canonical": "{\"count\":6,\"day\":\"2026-12-05\",\"first\":\"d97bcab9e62a4f457d615f2dfced33e0e09635c1cec734be53c54f19dc80e148\",\"head\":\"cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e\",\"kind\":\"daily_root\",\"prev_root\":null,\"root\":\"251bb51556ddf0511dd0d917237605a08a4245d56566cc4db7ec8d4e81c62daa\",\"v\":2}",
+   "sha256": "dd4719a62d36a76267dbb0383ab4c4a1890dc367211439abdb55d14fa44c30ec",
    "leaves": [
-    "16ec96ed8af998c2efadcd68d53e03346e01c7e3823136ef38e7c591c1a57e6a",
-    "d4e7bf6a8a0613287c42eb9877041c8b9dc717f0e4d4bee4fe9d4ac7df173c2b",
-    "ffcab4093fbb4b919b875a07d200bcde972ed115b13826cb9ae5b44c96bc222b",
-    "97e3f9fb46024dc3082d32a585462e547f13255d8379e389ba49eb093d6fdf68",
-    "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190"
+    "d97bcab9e62a4f457d615f2dfced33e0e09635c1cec734be53c54f19dc80e148",
+    "04cc560a5cf487af2eba7dc1e2874e99865fe03318124765aeb6a1ce35cf429a",
+    "4b0eb974f14112ef5c148a42fd4563000ede195e140b6925099b7953ff71e70b",
+    "231400084106cb8acc4c087c949293ba4b30e39b711c791cc2a9a4e9d8159bee",
+    "37823459f1cfd512c066a56bf2e2395944d0c1106dbb2cc658b2b5a94e10466f",
+    "cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e"
    ]
   },
   {
-   "name": "root-day-2",
+   "name": "root-2",
+   "object": {
+    "v": 2,
+    "kind": "daily_root",
+    "day": "2026-12-17",
+    "prev_root": "dd4719a62d36a76267dbb0383ab4c4a1890dc367211439abdb55d14fa44c30ec",
+    "first": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+    "head": "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e",
+    "count": 1,
+    "root": "68180b1b510ad1aa5fbe6db31d69822947e0e5d5c240d0426d0b1776834f1d44"
+   },
+   "canonical": "{\"count\":1,\"day\":\"2026-12-17\",\"first\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\",\"head\":\"b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e\",\"kind\":\"daily_root\",\"prev_root\":\"dd4719a62d36a76267dbb0383ab4c4a1890dc367211439abdb55d14fa44c30ec\",\"root\":\"68180b1b510ad1aa5fbe6db31d69822947e0e5d5c240d0426d0b1776834f1d44\",\"v\":2}",
+   "sha256": "5b0b96c30ffac127d5dc3c3056f97a6021a65583aa19bc117a4d1c2595d7091d",
+   "leaves": [
+    "b05b1f18b059f00e12853ee63442ee7622e406efcc3c4fbcf85041970054498e"
+   ]
+  },
+  {
+   "name": "root-3",
    "object": {
     "v": 2,
     "kind": "daily_root",
     "day": "2026-12-18",
-    "prev_root": "18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd",
-    "first": "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
-    "head": "82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a",
-    "count": 5,
-    "root": "5a938c090541b59a700614af5536528a2d24a75e6f03e9cdc2672e29cb7b2b61"
+    "prev_root": "5b0b96c30ffac127d5dc3c3056f97a6021a65583aa19bc117a4d1c2595d7091d",
+    "first": "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+    "head": "e246b3cab26a732235afbd07872444686606b4cf6b0b6c61d428603d94cb86a5",
+    "count": 4,
+    "root": "4d937d7bcc053f1df3b57bd174c7e3765a2f372350363fa0f6e3630d4c95120d"
    },
-   "canonical": "{\"count\":5,\"day\":\"2026-12-18\",\"first\":\"a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc\",\"head\":\"82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a\",\"kind\":\"daily_root\",\"prev_root\":\"18430ecb9bfb73051cb9b0822fe2ee1d737bce31b35b2d94d15304bfb50632bd\",\"root\":\"5a938c090541b59a700614af5536528a2d24a75e6f03e9cdc2672e29cb7b2b61\",\"v\":2}",
-   "sha256": "d4c3de4ba23e4f9862f76070a330277396d395aaf2231f0d3d7313bbe6ca3fe3",
+   "canonical": "{\"count\":4,\"day\":\"2026-12-18\",\"first\":\"2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e\",\"head\":\"e246b3cab26a732235afbd07872444686606b4cf6b0b6c61d428603d94cb86a5\",\"kind\":\"daily_root\",\"prev_root\":\"5b0b96c30ffac127d5dc3c3056f97a6021a65583aa19bc117a4d1c2595d7091d\",\"root\":\"4d937d7bcc053f1df3b57bd174c7e3765a2f372350363fa0f6e3630d4c95120d\",\"v\":2}",
+   "sha256": "15c68b06d632ead1fcdf916cf60f031934e6b0b6d71174cccae6e0d5a503f2b4",
    "leaves": [
-    "a9ab00864601b0ac50d4563fe0c3da92c3679aead6194952b419ef55d5ca26dc",
-    "43c4297c062460fbf00819f0376ae6cc8934d7f7fd90cc4d69125ab496de365d",
-    "941715ef0fa905dce53d086be7a79af3d9a0515ca1d629dacd3561748930d626",
-    "417a8023ef2d3fbe452ce8b27eb36898c7ce2a0eab72ddf109f56d9c08e4b000",
-    "82f1f9cf89306214af9ece13f61802a8271ac7a105275950d77473f0d7edf67a"
+    "2b240733afbf51552f049523e5d94c8cd4e933dcd3085001b9b1335ad280e39e",
+    "c4b53f39abe76f272b433c7d57d0e5b07847194800c326f91d313209e565fce1",
+    "897594cc48719843e95cbd8789c260d3252605edefd24d786b285b4ce51c7ded",
+    "e246b3cab26a732235afbd07872444686606b4cf6b0b6c61d428603d94cb86a5"
    ]
   }
  ],
+ "committed": {
+  "dd4719a62d36a76267dbb0383ab4c4a1890dc367211439abdb55d14fa44c30ec": "2026-12-06T00:04:00Z",
+  "5b0b96c30ffac127d5dc3c3056f97a6021a65583aa19bc117a4d1c2595d7091d": "2026-12-18T00:04:00Z",
+  "15c68b06d632ead1fcdf916cf60f031934e6b0b6d71174cccae6e0d5a503f2b4": "2026-12-19T00:59:00Z"
+ },
+ "stamped": {
+  "dd4719a62d36a76267dbb0383ab4c4a1890dc367211439abdb55d14fa44c30ec": "2026-12-06T03:20:00Z",
+  "5b0b96c30ffac127d5dc3c3056f97a6021a65583aa19bc117a4d1c2595d7091d": "2026-12-18T19:05:00Z",
+  "15c68b06d632ead1fcdf916cf60f031934e6b0b6d71174cccae6e0d5a503f2b4": "2026-12-20T22:40:00Z"
+ },
  "inclusion": {
-  "hash": "49d9727e678bd6afecabd0e32ac4cab0981722ee9d23689382f26ff5d1e72190",
-  "index": 4,
-  "count": 5,
+  "hash": "cc7a5b161ef95ee5e915d33fe9bddbc238bdbaa9e15dffcb969c1fd0ae84ab0e",
+  "index": 5,
+  "count": 6,
   "proof": [
-   "2b60d8110c6d0c24422c3d2622f8b7cb7811f1bd7c8ead411fd6933a8d72dbfa"
+   "8342c0468ad3b6babec8b85ebd92f558b9f31af27fa3b78aabe2e8a6bcde7d7a",
+   "06a0aa48430a17675562898fb045b9f9a9c19c8af2b200086023e135ffc39a26"
   ],
-  "root": "24e5102a3405ad21bb1e89dcd7b49762b464a2c4b853ef3e4688b70f2085ba8b"
+  "root": "251bb51556ddf0511dd0d917237605a08a4245d56566cc4db7ec8d4e81c62daa"
  }
 }

@@ -15,7 +15,7 @@ EXIT_FAILED = 1
 EXIT_ERROR = 2
 EXIT_INCOMPLETE = 3
 
-MARK = {"PASS": "ok  ", "FAIL": "FAIL", "PENDING": "wait", "UNAVAILABLE": "n/a ", "SKIPPED": "skip"}
+MARK = {"PASS": "ok  ", "FAIL": "FAIL", "PENDING": "wait", "UNAVAILABLE": "n/a ", "SKIPPED": "skip", "UNSEALED": "note"}
 
 
 def parse_args(argv):
@@ -43,20 +43,35 @@ def print_report(report, out):
         out.write(f"  label: {report.label}\n")
     if report.forecast:
         f = report.forecast
-        out.write(f"  sealed forecast: {f.get('forecast')}  probability {f.get('probability')}  window ends {f.get('window_end')}\n")
+        if "probability_bp" in f:
+            probability = f"{f['probability_bp']} bp"
+        elif "probability" in f:
+            probability = f["probability"]
+        else:
+            probability = "not sealed"
+        out.write(
+            f"  sealed forecast (v{report.version}): {f.get('forecast')}  probability {probability}"
+            f"  window ends {f.get('window_end', 'not sealed')}\n"
+        )
+    for key, value in report.unsealed.items():
+        out.write(f"  unsealed claim: {key} = {value!r} (shown by the feed, not in the hash)\n")
     for check in report.checks:
         out.write(f"  [{MARK.get(check.status, check.status)}] {check.name}: {check.detail}\n")
     block = report.sealed_before
     if block is not None:
         out.write(
             f"  => sealed before {block.time_utc:%Y-%m-%d %H:%M:%S} UTC (Bitcoin block {block.height});"
-            f" the feed claims sealed_at {report.sealed_at_claim}\n"
+            + (
+                f" sealed_at {report.forecast.get('sealed_at')} (sealed)\n"
+                if report.version == 2
+                else f" the feed claims sealed_at {report.sealed_at_claim} (unsealed claim)\n"
+            )
         )
     if report.settlement:
         s = report.settlement
-        out.write("  settlement (from the feed; v1 settlements are not hashed or timestamped):\n")
+        out.write("  settlement (unsealed claim: from the feed, not hashed or timestamped by this seal):\n")
         for key, value in s.items():
-            out.write(f"    {key}: {value if not isinstance(value, list) else ', '.join(map(str, value))}\n")
+            out.write(f"    {key} (unsealed claim): {value if not isinstance(value, list) else ', '.join(map(str, value))}\n")
     elif report.checks:
         out.write("  settlement: open (not settled yet)\n")
     out.write("\n")

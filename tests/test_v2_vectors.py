@@ -1,13 +1,11 @@
-"""v2 test vectors (draft format, not served yet). Skipped unless SEALVERIFY_V2=1.
+"""v2 test vectors.
 
-fixtures/v2/ is copied from the draft v2 spec's vectors: a fictional log, a genesis over
-the 42 public v1 hashes of 2026-12-04, and two daily roots. When v2 ships these become
-the chain checks in verify.CHECKS[2].
+fixtures/v2/ is copied from the v2 spec's vectors: a fictional log, a genesis over
+the 42 public v1 hashes of 2026-12-04, and three daily roots.
 """
 
 import hashlib
 import json
-import os
 import pathlib
 import unittest
 
@@ -21,7 +19,6 @@ def load(name):
     return json.loads((V2 / name).read_text(encoding="utf-8"))
 
 
-@unittest.skipUnless(os.environ.get("SEALVERIFY_V2") == "1", "v2 is a draft; set SEALVERIFY_V2=1")
 class V2VectorTests(unittest.TestCase):
     def test_log_records_hash_and_chain(self):
         records = load("log.json")["records"]

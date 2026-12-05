@@ -1,9 +1,7 @@
-"""Building blocks for the v2 seal format (draft; not served by the feed yet).
+"""Merkle and chain primitives for the v2 seal format, kept for callers of the first version.
 
-Only the pieces a verifier needs: a record's hash and the RFC 6962 Merkle
-tree used by the genesis record (over the v1 hashes, sorted) and by daily
-roots (over record hashes in chain order). The chain checks that use them are
-not wired into `verify.CHECKS[2]` yet.
+The full reference rules (schema, chain, daily roots) are in sealv2.py, which
+verify.py and roots.py use.
 """
 
 import hashlib
